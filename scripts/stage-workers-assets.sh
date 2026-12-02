@@ -6,7 +6,8 @@ stage_dir=.cloudflare/site-assets
 
 rm -rf "$stage_dir"
 mkdir -p "$stage_dir/assets"
-cp index.html styles.css app.js "$stage_dir/"
+cp styles.css app.js "$stage_dir/"
+node scripts/build-ports.mjs index.html "$stage_dir/index.html" "$@"
 cp assets/icon.png "$stage_dir/assets/"
 
 # Serve both / and /index.html directly without adding extensionless aliases.

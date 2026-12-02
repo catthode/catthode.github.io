@@ -25,7 +25,10 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24.22.0'
+      # Port cards come from each catthode repository's .catthode.json.
       - name: Stage site files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: sh scripts/stage-workers-assets.sh
 
       - name: Deploy
